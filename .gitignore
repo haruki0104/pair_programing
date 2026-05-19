@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+venv/
+.venv_openai_api/
+*.egg
+dist/
+build/
+
+# VS Code extension
+extensions/vscode/node_modules/
+extensions/vscode/out/
+extensions/vscode/.vscode-test/
+
+# Analysis artifacts
+*.plist
+.pair-agent-*/
+.sarif
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with secrets
+pair_agent.toml
+test_openai_api_key.py

@@ -1,0 +1,62 @@
+{
+  "name": "pair-agent",
+  "displayName": "Pair Agent C/C++",
+  "description": "C/C++ pair programming agent — static analysis, security scanning, and LLM-powered code review",
+  "version": "0.1.0",
+  "publisher": "pair-agent",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Security"
+  ],
+  "keywords": [
+    "c",
+    "c++",
+    "static analysis",
+    "security",
+    "code review"
+  ],
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onCommand:pair-agent.reviewFile",
+    "onCommand:pair-agent.reviewProject",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pair-agent.reviewFile",
+        "title": "Pair Agent: Review Current File"
+      },
+      {
+        "command": "pair-agent.reviewProject",
+        "title": "Pair Agent: Review Full Project"
+      },
+      {
+        "command": "pair-agent.reviewArchitecture",
+        "title": "Pair Agent: Review Architecture..."
+      }
+    ],
+    "configuration": {
+      "title": "Pair Agent",
+      "properties": {
+        "pair-agent.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "markdownDescription": "Path to Python 3 binary that has pair-agent installed"
+        },
+        "pair-agent.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable pair-agent analysis"
+        }
+      }
+    }
+  }
+}
